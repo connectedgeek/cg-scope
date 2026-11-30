@@ -109,7 +109,7 @@ Filled in per component, because "I saved the file" answers none of these.
 | Service worker | The reload button on the card in `chrome://extensions`. A worker already running keeps running the old code until it is terminated. | `chrome://extensions` shows it as "service worker"; click it for its console and check the code you expect is what runs |
 | `chrome.storage.local` contents | Only code that writes to it | Read it back in the popup or via DevTools on the extension page |
 | Packaged zip | `build.ps1 package`, which builds it, reads it back, and deletes it if it is wrong | Read the archive's **entry names**, not the extracted files. An unzipper can quietly compensate for a malformed name; the entry name is what the store receives. `tar -tf` ships with Windows and is not the library that wrote the file. |
-| Unlisted Web Store item | Upload **and** publish, then Chrome pushing it to the profile | The version in `chrome://extensions`, never the dashboard |
+| Web Store item (public listing) | Upload **and** publish, then Chrome pushing it to the profile | The version in `chrome://extensions`, never the dashboard |
 
 **Published is not installed**, once there is anything published. Chrome rolls
 updates out on its own schedule. Never ship a change that requires the user to
@@ -224,7 +224,8 @@ Documents and build tooling are deliberately outside the guard. Correcting a
 typo in this file is not a new version of the extension, and a rule that fires
 on every prose edit becomes noise and then gets disabled.
 
-**First unlisted submission is `1.0.0`**, and from that point the Web Store
+**First Web Store submission is `1.0.0`** (2026-09-15, public listing; the
+reversal from unlisted is recorded in `docs/RELEASING.md` Part B), and from that point the Web Store
 enforces monotonic increase for you, which is the only guard in the release
 procedure you get for free.
 
