@@ -54,12 +54,22 @@
   ---------------------------------------------------------------------------
   EDIT before or shortly after launch
   ---------------------------------------------------------------------------
-    1. STORE URL. Marked EDIT: below. The button currently states the listing
-       does not exist rather than linking nowhere.
+    Nothing outstanding. Both items below are resolved.
 
-    Resolved 2026-09-14: the repository is public, so "Read the source" and
-    every claim that depends on it are now true. Confirmed by fetching
-    raw.githubusercontent.com, which does not serve private repositories.
+    1. STORE URL. Resolved 2026-10-04: the listing is live and the Add to
+       Chrome button links to it. Verified by navigating the bare item ID and
+       watching it redirect to the canonical slug URL with the title
+       "CG Scope - Chrome Web Store".
+
+    2. Resolved 2026-09-14: the repository is public, so "Read the source" and
+       every claim that depends on it are now true. Confirmed by fetching
+       raw.githubusercontent.com, which does not serve private repositories.
+
+    When this file changes, it is not deployed until it is pasted into GHL.
+    Check the served page, not this file:
+
+      fetch('https://scope.connectedgeek.net/?cb=' + Date.now(), {cache:'no-store'})
+        .then(r => r.text()).then(h => h.includes('chromewebstore.google.com/detail/cg-scope'))
 
   The panels below are not screenshots. They are the extension's own CSS values
   rebuilt in HTML: accurate, and drawings. The Web Store requires genuine
@@ -316,9 +326,19 @@
     </p>
 
     <div class="cta">
-      <!-- EDIT: when the listing exists, replace this span with
-           <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/YOUR-ID">Add to Chrome</a> -->
-      <span class="btn btn-soon">Coming to the Chrome Web Store</span>
+      <!-- Listing approved and live. Verified 2026-10-04 by navigating the bare
+           item ID, which redirected to the canonical slug URL below and
+           returned the title "CG Scope - Chrome Web Store". A listing that did
+           not exist would not redirect to a slug carrying the name.
+
+           Until that date this button still read "Coming to the Chrome Web
+           Store" while the extension was already installable, which made the
+           page false on the one claim a visitor checks first. Nothing in the
+           repository can detect that: the page is pasted into GHL by hand, so
+           a correct file here and a stale page on the host look identical to
+           every guard. See Outstanding in CLAUDE.md. -->
+      <a class="btn btn-primary"
+         href="https://chromewebstore.google.com/detail/cg-scope/dfpomlgaiakahanfcnmhollkibnifpkg">Add to Chrome</a>
       <!-- Repository made public 2026-09-14 and confirmed reachable, so this
            link resolves. The page stakes its whole argument on the source
            being readable; if the repository is ever made private again, this

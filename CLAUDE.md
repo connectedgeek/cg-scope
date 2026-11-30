@@ -983,7 +983,55 @@ with page-wide colours and fonts, the colour picker, and the page report.
     Unverified conditions deliberately, one at a time. Also still owed from
     `docs/CHROME-EXTENSION-TRAPS.md` section 9: a clean profile with no stored
     colours, and a page that rewrites its DOM after load.
-11. **Decide whether to move to an unlisted listing.** Not before item 10.
+11. **Decide whether to move to an unlisted listing.** ~~Not before item 10.~~
+    **Superseded, and the gate was crossed.** On 2026-09-14 the decision was
+    taken to publish *publicly* rather than unlisted, recorded with its
+    reasoning at the top of `RELEASING.md` Part B. On 2026-09-15 version 1.0.0
+    was packaged and submitted.
+
+    **Item 10 was never done.** This line said "not before item 10" and the
+    submission happened anyway. The reversal from unlisted to public was
+    deliberate and is documented; skipping the gate in front of it was not
+    documented anywhere until this note. That makes three gates walked past in
+    this project: the disclosure gate, the bump guard, and this one. The first
+    two produced `tools/hooks/pre-commit`. This one produced nothing, because
+    nothing can enforce a gate that lives only in a numbered list.
+
+    Item 10 remains outstanding and is now the oldest open item in the project.
+
+### Submission, and where the plan lives now
+
+CG Scope 1.0.0 was submitted to the Chrome Web Store on 2026-09-15, item ID
+`dfpomlgaiakahanfcnmhollkibnifpkg`, public, free, all regions, staged rather
+than auto-published. The full record of the submission and the account behind
+it is in `docs/STORE-LISTING.md`.
+
+**`docs/ROADMAP.md` is the plan from here.** It supersedes this section for
+anything after the first submission: Phase 0 is getting 1.0.0 live and verifying
+what users actually receive, Phase 1 is the six wrong numbers the audit found
+and 1.0.0 knowingly shipped, Phase 2 is the untested surface. Items 0 through 9
+above are history and stay as written. Item 10 is the one live item left here.
+
+**Live as of 2026-10-04.** The listing passed review and is published at
+`https://chromewebstore.google.com/detail/cg-scope/dfpomlgaiakahanfcnmhollkibnifpkg`.
+Verified by navigating the bare item ID and watching it redirect to the
+canonical slug URL with the title "CG Scope - Chrome Web Store"; an item that
+did not exist would not redirect to a slug carrying the name.
+
+**What that exposed.** For an unknown number of days the extension was
+installable while `scope.connectedgeek.net` told every visitor "Coming to the
+Chrome Web Store". The page's whole argument is that you can check what it
+claims, and the first claim a visitor checks was false. Nothing detected it,
+because the page is pasted into GHL by hand and a correct file in `site/` is
+indistinguishable from a stale page on the host to every guard in this
+repository. That is already recorded in Outstanding; this is the first time it
+cost something.
+
+Still not done, and now overdue rather than pending: `RELEASING.md` B7, which is
+the only step that verifies what users actually receive. Installing from the
+public listing on a clean profile, confirming the version, confirming the
+install warning reads exactly "Manage your downloads", and running all five
+tools from that installed copy.
 
 ### The known fix for traps 1 and 2, built and confirmed in 0.8.0
 
@@ -1076,3 +1124,70 @@ Remove-Item $f
 
 The closing `'@` must start at column one. Bash heredoc syntax (`<<'MSG'`) is
 not PowerShell and fails with a parser error about the `<` operator.
+
+---
+
+## Filing and index
+
+Added 2026-10-23 from the `/pf` project-folder skill, adapted. **Read this
+before filing anything into the repository.**
+
+### This repository does not use the numbered scheme
+
+`/pf` creates `01-correspondence` through `99-archive` in a project folder. That
+was deliberately not done here, because this is a shipping extension rather than
+a filing folder:
+
+- `build.ps1` depends on the layout. `$ShippingPaths` is `manifest.json`, `src`
+  and `icons`, and `package` reads back its own zip and refuses if anything else
+  appears in it.
+- `06-program` would duplicate `src/`, `07-outputs` would duplicate `dist/`,
+  `04-screenshots` would duplicate `promo/screenshots/`, `05-documents` would
+  duplicate `docs/`.
+- A root `ROADMAP.md` beside `docs/ROADMAP.md` would manufacture the two
+  documents disagreeing, which is the defect logged four times above, once with
+  a public page that was false for days.
+
+`INDEX.md` at the root carries the folder map and the file log instead.
+
+### Where things go
+
+| What arrives | Where it files |
+|---|---|
+| Extension source | `src/`, and it ships |
+| Icons | `icons/`, and they ship |
+| Procedures, audits, listings, plans | `docs/` |
+| The landing page | `site/`, remembering it is not what is served |
+| Store graphic assets | `promo/`, screenshots in `promo/screenshots/` |
+| Built packages | `dist/`, gitignored |
+| Superseded working copies | leave in `Claude outputs/`, gitignored, and mark them in `INDEX.md` |
+
+### Rules
+
+- **Name files `YYYY-MM-DD_short-description.ext`** using the file's own date,
+  except where an existing convention already governs, such as the numbered
+  store screenshots and the versioned zips.
+- **Add an `INDEX.md` row in the same turn the file arrives.** Write `INDEX.md`
+  completely before copying it to the machine. Never write a file and copy it in
+  the same breath.
+- **Review every image by opening it**, never by its name. Record what it shows:
+  app or source, subject, and whether it is current or superseded. Two files
+  with adjacent names can be different pictures; `Claude outputs/01-ruler.png`
+  and `promo/screenshots/01-ruler.png` are, and only one is usable.
+- **Never put a password, PIN, access code, card number, serial number or
+  network address in a file name or an index note.** The verified trader name,
+  address and phone on the Web Store listing are deliberately absent from this
+  repository for the same reason: it is public.
+- **Nothing is ever deleted.** Superseded items stay and are marked.
+- **Verify after filing.** Every file outside `.git` must appear in `INDEX.md`.
+  The check is at the bottom of that file.
+
+### A caution specific to this machine
+
+The bridge shell cannot delete files, and `git status` run through it leaves
+`.git/index.lock` behind, which blocks every subsequent `git add` and
+`git commit`. That happened on 2026-10-04 and went unnoticed for nineteen days,
+during which no commit in this repository could succeed. Use
+`git --no-optional-locks status` from that shell, or run git from PowerShell.
+
+**Last updated: 2026-10-23.**
